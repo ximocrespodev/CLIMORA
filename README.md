@@ -1,41 +1,45 @@
-# 🌦️ CLIMORA — Estación Meteorológica IoT
+# CLIMORA
 
-> *Más cerca del cielo — Tu estación, tu clima, sin sorpresas.*
+![2º SMR · Grado Medio](https://img.shields.io/badge/2%C2%BA%20SMR-Grado%20Medio-0284c7?style=flat-square) ![Raspberry Pi 4B](https://img.shields.io/badge/Raspberry%20Pi-4B-c51a4a?style=flat-square&logo=raspberrypi&logoColor=white) ![IoT y Meteorología](https://img.shields.io/badge/IoT-Meteorolog%C3%ADa-0f766e?style=flat-square) ![Estado: En modificación](https://img.shields.io/badge/Estado-En%20modificaci%C3%B3n-d97706?style=flat-square)
 
-**Climora** (anteriormente *Cloudy*) es un proyecto de fin de grado de **2º de Sistemas Microinformáticos y Redes (SMR)** desarrollado en Dénia / Benissa (Alicante). Consiste en una estación meteorológica autónoma basada en **Raspberry Pi 4B** que mide variables climáticas locales en tiempo real, las muestra en una pantalla OLED integrada y las envía a un servidor propio para su visualización web y publicación en **Meteoclimatic**.
+> **Estado del repositorio:** En fase de modificación y organización de contenidos.\
+> **Última modificación:** 16/12/26 por **Ximo Crespo**.
 
----
-
-## 🎯 Problema y objetivo
-
-Las aplicaciones meteorológicas convencionales suelen tomar datos de estaciones situadas a decenas de kilómetros, lo que provoca lecturas poco precisas para microclimas locales. **Climora** ofrece una solución económica, cercana y fiable orientada a:
-* **Sector agrícola:** control exacto de lluvia, viento y temperatura por parcela.
-* **Ayuntamientos y protección civil:** monitorización local y prevención ante episodios meteorológicos adversos (como episodios de DANA).
+Proyecto final de grado de **2º SMR (Sistemas Microinformáticos y Redes)** basado en una estación meteorológica IoT construida con **Raspberry Pi 4 Model B**, sensores ambientales y meteorológicos, envío automatizado por SCP hacia un servidor autogestionado (**Servidor-Marta**) y publicación de datos en web y **Meteoclimatic**.
 
 ---
 
-## 🏗️ Arquitectura del sistema
+## Equipo del proyecto
 
-1. **Captura de datos (Raspberry Pi 4 Model B):**
-   * **Bus I2C:** Sensor ambiental **BME280** (temperatura, humedad y presión), sensor de luminosidad **BH1750**, conversor analógico-digital **ADS1115** (para la veleta) y **pantalla OLED SSD1306**.
-   * **Pines GPIO:** **Anemómetro** (GPIO 5) y **pluviómetro** de balancín (GPIO 6) mediante interrupciones de *reed switch*.
-   * **Cámara USB:** Captura periódica de imágenes del cielo mediante `uvccapture`.
-2. **Procesamiento y envío (`Python` + `Bash`):**
-   * Lectura unificada de sensores con reinicio diario automático del pluviómetro.
-   * Generación de `datos_sensor.json` (para la web) y `meteoclimatic.txt` (formato `DATA2`).
-   * Transferencia segura automatizada por **SCP** (con claves SSH) hacia el servidor.
-3. **Servidor propio y visualización (`Servidor-Marta`):**
-   * Servidor físico sobre Linux Mint con **Apache2**, **PHP**, **MySQL**, **ProFTPD**, **SSH** y administración mediante **Webmin** (SSL con Let's Encrypt + 2FA).
-   * Dominio principal `climora.es` protegido tras **Cloudflare** (CDN, reglas de seguridad y Turnstile) con panel privado en WordPress/Elementor y conexión pública con **Meteoclimatic**.
+* **Ximo Crespo Oltra**
+* **Harmanpreet Singh Kaur**
+* **Borja Crespo Buigues**
 
 ---
 
-## 📂 Estructura del repositorio
+## Arquitectura general
+
+1. **Estación meteorológica (Raspberry Pi 4B):** Lectura de sensores mediante buses I2C y GPIO, captura de imagen por cámara USB, visualización local en pantalla OLED y generación de ficheros de datos (`JSON` y formato `Meteoclimatic`).
+2. **Transporte de datos:** Envío automatizado mediante `SCP` hacia el servidor del proyecto.
+3. **Servidor y publicación (`Servidor-Marta`):** Recepción de ficheros, alojamiento web sobre **Apache / PHP / MySQL / WordPress (Elementor)**, administración con **Webmin** (SSL y 2FA), transferencia con **ProFTPD**, protección perimetral con **Cloudflare** y difusión hacia **Meteoclimatic**.
+
+---
+
+## Estructura del repositorio (en actualización)
 
 ```text
 CLIMORA/
-├── docs/               # Memoria final, plan de empresa, guías de red/servidor y troubleshooting
-├── hardware/           # Esquemas electrónicos, pinout I2C/GPIO y montaje en caja estanca
-├── raspberry-pi/       # Scripts en Python para sensores, código unificado y envío por SCP
-├── web-y-servidor/     # Widgets frontend (HTML/JS), antigua web Cloudy y configs de Apache/FTP
-└── presentacion/       # Material visual y diapositivas de defensa del proyecto
+├── README.md
+├── .gitignore
+└── docs/
+    ├── 01-planificacion-y-empresa/
+    ├── 02-raspberry-pi-y-red/
+    ├── 03-servidor-y-servicios/
+    └── 04-problemas-y-soluciones/
+```
+
+---
+
+## Nota de trabajo
+
+Este repositorio se encuentra en proceso activo de migración, revisión y ordenación de documentación técnica, configuraciones y código. Algunas carpetas y archivos pueden ampliarse o ajustarse en próximas actualizaciones.
